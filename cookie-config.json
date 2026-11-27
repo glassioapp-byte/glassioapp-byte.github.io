@@ -1,5 +1,5 @@
 {
   "bannerEnabled": true,
-  "bannerText": "We use cookies to enhance your experience. Some cookies are essential for the site to work properly. Others help us understand how visitors use our site and may be used for analytics, marketing, or personalization.",
-  "privacyPolicyUrl": "/privacy.html"
+  "bannerText": "This site works without any cookies or trackers, and we don't run analytics today. If we ever add optional analytics or marketing tools, they will only load after you click Accept.",
+  "privacyPolicyUrl": "/privacy.html#cookies"
 }

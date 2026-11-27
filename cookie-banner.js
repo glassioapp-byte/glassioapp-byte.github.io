@@ -1,254 +1,195 @@
 /*!
- * Glassio Cookie Consent Banner — standalone vanilla JS
- * Same localStorage keys as index.html implementation.
- * Self-contained: injects CSS, appends HTML, initialises on DOMContentLoaded.
+ * Glassio consent manager — vanilla JS, no dependencies, no network requests.
+ *
+ * Rule: nothing optional loads until the visitor clicks "Accept".
+ *
+ * How to add an optional script later (analytics, pixel, embed…):
+ *   <script type="text/plain" data-consent="analytics" data-src="https://example.com/script.js"></script>
+ *   <script type="text/plain" data-consent="marketing">/* inline code *\/</script>
+ * The browser will not run type="text/plain" scripts. This file swaps them for real
+ * scripts only after consent for that category is given.
+ *
+ * Or from code:  window.GlassioConsent.onAccept('analytics', function () { ... });
+ *
+ * Only the visitor's choice is stored (localStorage key "glassio_consent_v2"),
+ * which is strictly necessary to remember it. Nothing is sent anywhere.
  */
 (function () {
   'use strict';
 
-  // ── Keys ────────────────────────────────────────────────────────────────────
-  var CK_CONSENT_KEY = 'glassio_ck_consent';
-  var CK_CFG_KEY     = 'glassio_ck_cfg';
+  var KEY = 'glassio_consent_v2';
+  var VERSION = 2;
+  var CATEGORIES = {
+    analytics: { name: 'Analytics', desc: 'Would help us understand how the site is used. We don’t use any today.' },
+    marketing: { name: 'Marketing', desc: 'Would measure ads or show relevant content. We don’t use any today.' }
+  };
+  var listeners = {};
 
-  var _ckPrefs = { analytics: false, marketing: false, personalization: false };
+  // Remove keys left behind by the old site (admin CMS, local analytics, contact drafts).
+  try {
+    ['glassio_ck_consent', 'glassio_ck_cfg', 'glassio_analytics_v1', 'glassio_analytics_cfg',
+     'glassio_users_v1', 'glassio_submissions_v1', 'glassio_cms_v1', 'glassio_cms_v2', 'glassio_draft_v2', 'glassio_email_cfg']
+      .forEach(function (k) { localStorage.removeItem(k); });
+  } catch (e) {}
 
-  // ── Config helpers ───────────────────────────────────────────────────────────
-  function ckLoadCfg() {
-    var def = {
-      enabled: true,
-      text: 'We use cookies to enhance your experience. Some cookies are essential for the site to work properly. Others help us understand how visitors use our site and may be used for analytics, marketing, or personalization.',
-      privacyUrl: './privacy.html'
-    };
+  function read() {
     try {
-      var r = localStorage.getItem(CK_CFG_KEY);
-      return r ? Object.assign({}, def, JSON.parse(r)) : def;
-    } catch (e) { return def; }
-  }
-
-  function ckLoadConsent() {
-    try {
-      var r = localStorage.getItem(CK_CONSENT_KEY);
-      return r ? JSON.parse(r) : null;
+      var c = JSON.parse(localStorage.getItem(KEY) || 'null');
+      return c && c.v === VERSION ? c : null;
     } catch (e) { return null; }
   }
-
-  function ckSaveConsent(prefs) {
-    var obj = Object.assign({ essential: true, ts: new Date().toISOString() }, prefs);
-    try { localStorage.setItem(CK_CONSENT_KEY, JSON.stringify(obj)); } catch (e) {}
-    document.dispatchEvent(new CustomEvent('glassio:consent', { detail: obj }));
+  function write(prefs) {
+    var c = { v: VERSION, ts: new Date().toISOString(), necessary: true };
+    Object.keys(CATEGORIES).forEach(function (k) { c[k] = !!prefs[k]; });
+    try { localStorage.setItem(KEY, JSON.stringify(c)); } catch (e) {}
+    apply(c);
+    return c;
   }
 
-  // ── CSS injection ────────────────────────────────────────────────────────────
-  function injectCSS() {
-    if (document.getElementById('ck-style')) return;
-    var style = document.createElement('style');
-    style.id = 'ck-style';
-    style.textContent = [
-      /* Banner */
-      '#ck-banner{position:fixed;bottom:0;left:0;right:0;z-index:9990;padding:0 16px 16px;pointer-events:none;transform:translateY(100%);opacity:0;transition:transform .45s cubic-bezier(.16,1,.3,1),opacity .35s ease}',
-      '#ck-banner.ck-show{transform:translateY(0);opacity:1}',
-      '#ck-banner-inner{max-width:1100px;margin:0 auto;background:rgba(12,17,28,0.96);backdrop-filter:blur(24px);-webkit-backdrop-filter:blur(24px);border:1px solid rgba(255,255,255,.10);border-radius:16px;padding:20px 24px;display:flex;align-items:center;gap:20px;box-shadow:0 -4px 40px rgba(0,0,0,.5),0 8px 32px rgba(0,0,0,.3);pointer-events:auto;flex-wrap:wrap}',
-      '#ck-icon{font-size:1.8rem;flex-shrink:0}',
-      '#ck-content{flex:1;min-width:200px}',
-      '#ck-title{font-size:.95rem;font-weight:700;color:#f1f5f9;margin-bottom:5px}',
-      '#ck-text{font-size:.8rem;color:rgba(255,255,255,.55);line-height:1.6;margin-bottom:6px}',
-      '#ck-privacy-link{font-size:.78rem;color:#818cf8;text-decoration:underline;text-underline-offset:2px}',
-      '#ck-privacy-link:hover{color:#a5b4fc}',
-      '#ck-actions{display:flex;gap:10px;flex-wrap:wrap;align-items:center;flex-shrink:0}',
-      '.ck-btn{display:inline-flex;align-items:center;justify-content:center;padding:9px 18px;border-radius:9px;font-size:.8rem;font-weight:600;cursor:pointer;border:none;white-space:nowrap;transition:opacity .15s,transform .15s}',
-      '.ck-btn:hover{opacity:.88;transform:translateY(-1px)}',
-      '.ck-btn:active{transform:translateY(0)}',
-      '.ck-btn-primary{background:linear-gradient(135deg,#6366f1,#8b5cf6);color:#fff;box-shadow:0 4px 16px rgba(99,102,241,.35)}',
-      '.ck-btn-secondary{background:rgba(255,255,255,.07);color:#cbd5e1;border:1px solid rgba(255,255,255,.12)}',
-      '.ck-btn-ghost{background:transparent;color:rgba(255,255,255,.45);font-size:.75rem;padding:9px 12px;text-decoration:underline;text-underline-offset:2px}',
-      '.ck-btn-ghost:hover{color:rgba(255,255,255,.75)}',
-      /* Modal */
-      '#ck-overlay{position:fixed;inset:0;background:rgba(0,0,0,.7);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);z-index:10000;display:flex;align-items:center;justify-content:center;padding:16px;opacity:0;pointer-events:none;transition:opacity .25s}',
-      '#ck-overlay.ck-show{opacity:1;pointer-events:auto}',
-      '#ck-modal{background:#0e1420;border:1px solid rgba(255,255,255,.10);border-radius:20px;padding:32px;max-width:480px;width:100%;max-height:90vh;overflow-y:auto;position:relative;box-shadow:0 32px 80px rgba(0,0,0,.7);transform:scale(.94) translateY(16px);transition:transform .3s cubic-bezier(.16,1,.3,1)}',
-      '#ck-overlay.ck-show #ck-modal{transform:scale(1) translateY(0)}',
-      '#ck-modal-close{position:absolute;top:14px;right:14px;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.09);color:rgba(255,255,255,.5);border-radius:8px;width:30px;height:30px;display:flex;align-items:center;justify-content:center;cursor:pointer;font-size:1rem;line-height:1}',
-      '#ck-modal-close:hover{background:rgba(255,255,255,.12);color:#fff}',
-      '#ck-modal h2{font-size:1.1rem;font-weight:700;color:#f1f5f9;margin-bottom:8px}',
-      '#ck-modal > p{font-size:.8rem;color:rgba(255,255,255,.45);line-height:1.65;margin-bottom:24px;padding-bottom:20px;border-bottom:1px solid rgba(255,255,255,.07)}',
-      '.ck-cat{padding:16px 0;border-bottom:1px solid rgba(255,255,255,.06)}',
-      '.ck-cat:last-of-type{border-bottom:none;margin-bottom:16px}',
-      '.ck-cat-row{display:flex;align-items:flex-start;justify-content:space-between;gap:16px}',
-      '.ck-cat-name{font-size:.87rem;font-weight:700;color:#e2e8f0;margin-bottom:3px}',
-      '.ck-cat-desc{font-size:.75rem;color:rgba(255,255,255,.38);line-height:1.5}',
-      '.ck-tog{width:44px;height:24px;border-radius:12px;background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.12);position:relative;cursor:pointer;flex-shrink:0;margin-top:2px;transition:background .2s,border-color .2s}',
-      '.ck-tog.on{background:linear-gradient(135deg,#6366f1,#8b5cf6);border-color:transparent}',
-      '.ck-tog.disabled{cursor:default;opacity:.5}',
-      '.ck-tog-knob{position:absolute;top:2px;left:2px;width:18px;height:18px;border-radius:9px;background:#fff;box-shadow:0 1px 4px rgba(0,0,0,.3);transition:transform .2s}',
-      '.ck-tog.on .ck-tog-knob{transform:translateX(20px)}',
-      '.ck-modal-acts{display:flex;gap:10px;margin-top:8px;padding-top:20px;border-top:1px solid rgba(255,255,255,.07)}',
-      '.ck-modal-acts .ck-btn{flex:1}',
-      /* Responsive */
-      '@media(max-width:640px){#ck-banner-inner{flex-direction:column;align-items:flex-start;gap:14px}#ck-actions{width:100%;flex-direction:column}#ck-actions .ck-btn{width:100%;justify-content:center}#ck-modal{padding:24px 18px}}'
-    ].join('');
-    (document.head || document.documentElement).appendChild(style);
-  }
-
-  // ── HTML injection ───────────────────────────────────────────────────────────
-  function injectHTML(cfg) {
-    if (document.getElementById('ck-banner')) return; // already injected
-
-    var bannerHTML = [
-      '<div id="ck-banner" role="region" aria-label="Cookie consent" aria-live="polite">',
-      '  <div id="ck-banner-inner">',
-      '    <div id="ck-icon">🍪</div>',
-      '    <div id="ck-content">',
-      '      <div id="ck-title">We use cookies</div>',
-      '      <div id="ck-text">' + cfg.text + '</div>',
-      '      <a id="ck-privacy-link" href="' + cfg.privacyUrl + '">Privacy Policy</a>',
-      '    </div>',
-      '    <div id="ck-actions">',
-      '      <button class="ck-btn ck-btn-primary" onclick="ckAcceptAll()">Accept All</button>',
-      '      <button class="ck-btn ck-btn-secondary" onclick="ckRejectNonEssential()">Reject Non-Essential</button>',
-      '      <button class="ck-btn ck-btn-ghost" onclick="ckOpenPreferences()">Manage Preferences</button>',
-      '    </div>',
-      '  </div>',
-      '</div>',
-      '',
-      '<div id="ck-overlay" role="dialog" aria-modal="true" aria-labelledby="ck-modal-title" onclick="ckOverlayClick(event)">',
-      '  <div id="ck-modal">',
-      '    <button id="ck-modal-close" onclick="ckClosePreferences()" aria-label="Close">✕</button>',
-      '    <h2 id="ck-modal-title">Cookie Preferences</h2>',
-      '    <p>Manage which cookies you allow. Essential cookies are always active as they are required for the site to function properly.</p>',
-      '    <div class="ck-cat">',
-      '      <div class="ck-cat-row">',
-      '        <div><div class="ck-cat-name">Essential Cookies</div><div class="ck-cat-desc">Required for the website to function. Cannot be disabled.</div></div>',
-      '        <div class="ck-tog on disabled" aria-checked="true" role="switch" aria-label="Essential cookies"><div class="ck-tog-knob"></div></div>',
-      '      </div>',
-      '    </div>',
-      '    <div class="ck-cat">',
-      '      <div class="ck-cat-row">',
-      '        <div><div class="ck-cat-name">Analytics Cookies</div><div class="ck-cat-desc">Help us understand how visitors interact with our website so we can improve it.</div></div>',
-      '        <div class="ck-tog" id="ck-tog-analytics" role="switch" aria-label="Analytics cookies" onclick="ckTogglePref(\'analytics\')"><div class="ck-tog-knob"></div></div>',
-      '      </div>',
-      '    </div>',
-      '    <div class="ck-cat">',
-      '      <div class="ck-cat-row">',
-      '        <div><div class="ck-cat-name">Marketing Cookies</div><div class="ck-cat-desc">Used to deliver relevant advertisements and track campaign effectiveness.</div></div>',
-      '        <div class="ck-tog" id="ck-tog-marketing" role="switch" aria-label="Marketing cookies" onclick="ckTogglePref(\'marketing\')"><div class="ck-tog-knob"></div></div>',
-      '      </div>',
-      '    </div>',
-      '    <div class="ck-cat">',
-      '      <div class="ck-cat-row">',
-      '        <div><div class="ck-cat-name">Personalization Cookies</div><div class="ck-cat-desc">Allow the site to remember your preferences and deliver a personalized experience.</div></div>',
-      '        <div class="ck-tog" id="ck-tog-personalization" role="switch" aria-label="Personalization cookies" onclick="ckTogglePref(\'personalization\')"><div class="ck-tog-knob"></div></div>',
-      '      </div>',
-      '    </div>',
-      '    <div class="ck-modal-acts">',
-      '      <button class="ck-btn ck-btn-secondary" onclick="ckSavePreferences()">Save Preferences</button>',
-      '      <button class="ck-btn ck-btn-primary" onclick="ckAcceptAll()">Accept All</button>',
-      '    </div>',
-      '  </div>',
-      '</div>'
-    ].join('\n');
-
-    var container = document.createElement('div');
-    container.innerHTML = bannerHTML;
-    while (container.firstChild) {
-      document.body.appendChild(container.firstChild);
-    }
-  }
-
-  // ── Banner show/hide ─────────────────────────────────────────────────────────
-  function ckHideBanner() {
-    var b = document.getElementById('ck-banner');
-    if (b) {
-      b.classList.remove('ck-show');
-      setTimeout(function () { b.style.display = 'none'; }, 500);
-    }
-  }
-
-  function ckShowBanner() {
-    var cfg = ckLoadCfg();
-    if (!cfg.enabled) return;
-    var el = document.getElementById('ck-banner');
-    if (!el) return;
-    var t = document.getElementById('ck-text');
-    if (t) t.textContent = cfg.text;
-    var a = document.getElementById('ck-privacy-link');
-    if (a) a.href = cfg.privacyUrl;
-    el.style.display = 'block';
-    requestAnimationFrame(function () {
-      requestAnimationFrame(function () { el.classList.add('ck-show'); });
+  function apply(c) {
+    if (!c) return;
+    Object.keys(CATEGORIES).forEach(function (cat) {
+      if (!c[cat]) return;
+      document.querySelectorAll('script[type="text/plain"][data-consent="' + cat + '"]').forEach(function (old) {
+        var s = document.createElement('script');
+        for (var i = 0; i < old.attributes.length; i++) {
+          var a = old.attributes[i];
+          if (a.name !== 'type' && a.name !== 'data-src' && a.name !== 'data-consent') s.setAttribute(a.name, a.value);
+        }
+        if (old.getAttribute('data-src')) s.src = old.getAttribute('data-src');
+        else s.textContent = old.textContent;
+        old.parentNode.replaceChild(s, old);
+      });
+      (listeners[cat] || []).splice(0).forEach(function (fn) { try { fn(); } catch (e) {} });
     });
   }
 
-  // ── Public API (attached to window so onclick="" works) ──────────────────────
-  window.ckAcceptAll = function () {
-    ckSaveConsent({ analytics: true, marketing: true, personalization: true });
-    ckHideBanner();
-    ckClosePreferences();
-  };
+  // ── UI ────────────────────────────────────────────────────────────────────
+  var css = [
+    '#gc-banner{position:fixed;left:16px;right:16px;bottom:16px;z-index:9990;max-width:760px;margin:0 auto;background:rgba(255,255,255,.92);backdrop-filter:saturate(180%) blur(20px);-webkit-backdrop-filter:saturate(180%) blur(20px);border:1px solid rgba(0,0,0,.08);border-radius:18px;box-shadow:0 20px 60px rgba(0,0,0,.16);padding:20px 22px;font-family:-apple-system,BlinkMacSystemFont,"SF Pro Text","Helvetica Neue",Arial,sans-serif;color:#0b0b0f;transform:translateY(20px);opacity:0;transition:transform .45s cubic-bezier(.2,.7,.2,1),opacity .35s}',
+    '#gc-banner.gc-show{transform:none;opacity:1}',
+    '#gc-banner h2{font-size:.98rem;font-weight:650;margin:0 0 6px;letter-spacing:-.01em}',
+    '#gc-banner p{font-size:.85rem;line-height:1.55;color:#3a3a42;margin:0 0 14px}',
+    '#gc-banner a{color:#0b0b0f;text-decoration:underline;text-underline-offset:2px}',
+    '.gc-row{display:flex;flex-wrap:wrap;gap:10px}',
+    '.gc-btn{appearance:none;border:1px solid rgba(0,0,0,.14);background:#fff;color:#0b0b0f;font:600 .86rem/1 inherit;font-family:inherit;padding:11px 18px;border-radius:999px;cursor:pointer;min-width:120px}',
+    '.gc-btn:hover{background:#f5f5f7}',
+    '.gc-btn.gc-dark{background:#0b0b0f;border-color:#0b0b0f;color:#fff}',
+    '.gc-btn.gc-dark:hover{background:#2a2a30}',
+    '.gc-btn:focus-visible,.gc-sw:focus-visible{outline:3px solid #2f7cf6;outline-offset:2px}',
+    '#gc-overlay{position:fixed;inset:0;z-index:10000;background:rgba(0,0,0,.35);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);display:none;align-items:center;justify-content:center;padding:16px;font-family:-apple-system,BlinkMacSystemFont,"SF Pro Text","Helvetica Neue",Arial,sans-serif}',
+    '#gc-overlay.gc-show{display:flex}',
+    '#gc-modal{background:#fff;color:#0b0b0f;border-radius:20px;max-width:460px;width:100%;padding:28px;box-shadow:0 30px 80px rgba(0,0,0,.25);max-height:90vh;overflow:auto}',
+    '#gc-modal h2{font-size:1.2rem;margin:0 0 6px;letter-spacing:-.02em}',
+    '#gc-modal>p{font-size:.86rem;color:#3a3a42;margin:0 0 18px;line-height:1.55}',
+    '.gc-cat{display:flex;gap:16px;align-items:flex-start;justify-content:space-between;padding:14px 0;border-top:1px solid rgba(0,0,0,.08)}',
+    '.gc-cat b{display:block;font-size:.92rem;margin-bottom:3px}',
+    '.gc-cat span{font-size:.8rem;color:#6e6e78;line-height:1.5}',
+    '.gc-sw{position:relative;flex-shrink:0;width:44px;height:26px;border-radius:13px;background:#d6d6db;border:0;cursor:pointer;transition:background .2s}',
+    '.gc-sw::after{content:"";position:absolute;top:3px;left:3px;width:20px;height:20px;border-radius:50%;background:#fff;box-shadow:0 1px 3px rgba(0,0,0,.25);transition:transform .2s}',
+    '.gc-sw[aria-checked="true"]{background:#17924c}',
+    '.gc-sw[aria-checked="true"]::after{transform:translateX(18px)}',
+    '.gc-sw[disabled]{opacity:.6;cursor:not-allowed}',
+    '#gc-modal .gc-row{margin-top:18px}',
+    '@media (max-width:520px){.gc-btn{flex:1}}'
+  ].join('');
 
-  window.ckRejectNonEssential = function () {
-    ckSaveConsent({ analytics: false, marketing: false, personalization: false });
-    ckHideBanner();
-  };
+  var banner, overlay, lastFocus;
 
-  window.ckOpenPreferences = function () {
-    var consent = ckLoadConsent();
-    _ckPrefs = {
-      analytics:       !!(consent && consent.analytics),
-      marketing:       !!(consent && consent.marketing),
-      personalization: !!(consent && consent.personalization)
-    };
-    ['analytics', 'marketing', 'personalization'].forEach(function (k) {
-      var tog = document.getElementById('ck-tog-' + k);
-      if (tog) {
-        tog.classList.toggle('on', _ckPrefs[k]);
-        tog.setAttribute('aria-checked', _ckPrefs[k].toString());
+  function el(tag, attrs, html) {
+    var e = document.createElement(tag);
+    for (var k in attrs) e.setAttribute(k, attrs[k]);
+    if (html) e.innerHTML = html;
+    return e;
+  }
+
+  function build() {
+    if (banner) return;
+    var st = el('style', { id: 'gc-style' }); st.textContent = css; document.head.appendChild(st);
+
+    banner = el('section', { id: 'gc-banner', role: 'region', 'aria-label': 'Cookie consent' },
+      '<h2>Your privacy, your choice</h2>' +
+      '<p>This site works without any cookies or trackers, and we don’t run analytics today. If we ever add optional analytics or marketing tools, they will only load after you click Accept. <a href="./privacy.html#cookies">Privacy policy</a></p>' +
+      '<div class="gc-row">' +
+        '<button type="button" class="gc-btn gc-dark" data-gc="accept">Accept</button>' +
+        '<button type="button" class="gc-btn gc-dark" data-gc="reject">Reject</button>' +
+        '<button type="button" class="gc-btn" data-gc="customize">Customize</button>' +
+      '</div>');
+    document.body.appendChild(banner);
+
+    var cats = '<div class="gc-cat"><div><b>Strictly necessary</b><span>Remembers your cookie choice on this device. Always on.</span></div><button class="gc-sw" role="switch" aria-checked="true" aria-label="Strictly necessary" disabled></button></div>';
+    Object.keys(CATEGORIES).forEach(function (k) {
+      cats += '<div class="gc-cat"><div><b>' + CATEGORIES[k].name + '</b><span>' + CATEGORIES[k].desc + '</span></div>' +
+        '<button type="button" class="gc-sw" role="switch" aria-checked="false" aria-label="' + CATEGORIES[k].name + '" data-cat="' + k + '"></button></div>';
+    });
+    overlay = el('div', { id: 'gc-overlay' },
+      '<div id="gc-modal" role="dialog" aria-modal="true" aria-labelledby="gc-title">' +
+        '<h2 id="gc-title">Cookie settings</h2>' +
+        '<p>Choose what you allow. You can change this any time from “Cookie settings” in the footer.</p>' +
+        cats +
+        '<div class="gc-row">' +
+          '<button type="button" class="gc-btn gc-dark" data-gc="save">Save choices</button>' +
+          '<button type="button" class="gc-btn" data-gc="reject">Reject all</button>' +
+          '<button type="button" class="gc-btn" data-gc="accept">Accept all</button>' +
+        '</div>' +
+      '</div>');
+    document.body.appendChild(overlay);
+
+    document.addEventListener('click', function (e) {
+      var t = e.target.closest('[data-gc],[data-cat],[data-cookie-settings]');
+      if (!t) { if (e.target === overlay) closeModal(); return; }
+      if (t.hasAttribute('data-cookie-settings')) { e.preventDefault(); openModal(); return; }
+      if (t.hasAttribute('data-cat')) { t.setAttribute('aria-checked', t.getAttribute('aria-checked') === 'true' ? 'false' : 'true'); return; }
+      var a = t.getAttribute('data-gc');
+      if (a === 'accept') finish({ analytics: true, marketing: true });
+      else if (a === 'reject') finish({});
+      else if (a === 'customize') openModal();
+      else if (a === 'save') {
+        var p = {};
+        overlay.querySelectorAll('[data-cat]').forEach(function (s) { p[s.getAttribute('data-cat')] = s.getAttribute('aria-checked') === 'true'; });
+        finish(p);
       }
     });
-    var o = document.getElementById('ck-overlay');
-    if (o) o.classList.add('ck-show');
-  };
-
-  window.ckClosePreferences = function () {
-    var o = document.getElementById('ck-overlay');
-    if (o) o.classList.remove('ck-show');
-  };
-
-  window.ckOverlayClick = function (e) {
-    if (e.target === document.getElementById('ck-overlay')) {
-      window.ckClosePreferences();
-    }
-  };
-
-  window.ckTogglePref = function (key) {
-    _ckPrefs[key] = !_ckPrefs[key];
-    var tog = document.getElementById('ck-tog-' + key);
-    if (tog) {
-      tog.classList.toggle('on', _ckPrefs[key]);
-      tog.setAttribute('aria-checked', _ckPrefs[key].toString());
-    }
-  };
-
-  window.ckSavePreferences = function () {
-    ckSaveConsent(_ckPrefs);
-    ckHideBanner();
-    window.ckClosePreferences();
-  };
-
-  // ── Init ─────────────────────────────────────────────────────────────────────
-  function ckInit() {
-    injectCSS();
-    var cfg = ckLoadCfg();
-    injectHTML(cfg);
-
-    var consent = ckLoadConsent();
-    if (!consent && cfg.enabled) {
-      setTimeout(ckShowBanner, 800);
-    }
+    document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && overlay.classList.contains('gc-show')) closeModal(); });
   }
 
-  if (document.readyState === 'loading') {
-    document.addEventListener('DOMContentLoaded', ckInit);
-  } else {
-    ckInit();
+  function showBanner() { build(); void banner.offsetHeight; banner.classList.add('gc-show'); }
+  function hideBanner() { if (banner) banner.classList.remove('gc-show'); }
+  function openModal() {
+    build();
+    var c = read() || {};
+    overlay.querySelectorAll('[data-cat]').forEach(function (s) { s.setAttribute('aria-checked', c[s.getAttribute('data-cat')] ? 'true' : 'false'); });
+    lastFocus = document.activeElement;
+    overlay.classList.add('gc-show');
+    var first = overlay.querySelector('[data-cat]'); if (first) first.focus();
   }
+  function closeModal() {
+    if (!overlay) return;
+    overlay.classList.remove('gc-show');
+    if (lastFocus && lastFocus.focus) lastFocus.focus();
+  }
+  function finish(prefs) {
+    var before = read();
+    write(prefs);
+    hideBanner(); closeModal();
+    // If something was previously allowed and is now withdrawn, reload so it stops running.
+    if (before && Object.keys(CATEGORIES).some(function (k) { return before[k] && !prefs[k]; })) location.reload();
+  }
+
+  window.GlassioConsent = {
+    open: function () { openModal(); },
+    get: read,
+    onAccept: function (cat, fn) {
+      var c = read();
+      if (c && c[cat]) { try { fn(); } catch (e) {} }
+      else (listeners[cat] = listeners[cat] || []).push(fn);
+    }
+  };
+
+  function init() {
+    build();
+    var c = read();
+    if (c) apply(c); else showBanner();
+  }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init); else init();
 })();

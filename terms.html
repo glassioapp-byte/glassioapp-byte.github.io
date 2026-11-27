@@ -2,426 +2,168 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Terms of Use — Glassio</title>
-<meta name="description" content="Terms of Use for Glassio — the Mac desktop application for inventory management and operational clarity.">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+<meta name="description" content="Terms of Use for the Glassio app and glassioapp.com.">
+<link rel="canonical" href="https://glassioapp.com/terms.html">
+<link rel="icon" type="image/png" sizes="32x32" href="Assets/favicon-32.png">
+<link rel="apple-touch-icon" href="Assets/apple-touch-icon.png">
 <style>
-*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{--ink:#0b0b0f;--ink2:#3a3a42;--ink3:#6e6e78;--line:rgba(0,0,0,.08);--bg2:#f5f5f7;--red:#b3202a;--green:#17924c;--orange:#ee8a12;
+--font:-apple-system,BlinkMacSystemFont,"SF Pro Text","Helvetica Neue",Helvetica,Arial,sans-serif}
+*{box-sizing:border-box;margin:0;padding:0}
 html{scroll-behavior:smooth}
-body{
-  font-family:'Inter',system-ui,-apple-system,sans-serif;
-  background:#060a0e;
-  color:#dde4ed;
-  line-height:1.7;
-  -webkit-font-smoothing:antialiased;
-  overflow-x:hidden;
-}
-a{text-decoration:none;color:inherit}
-
-:root{
-  --bg:      #060a0e;
-  --bg2:     #080d12;
-  --bg3:     #0b1118;
-  --glass:   rgba(255,255,255,0.04);
-  --glassH:  rgba(255,255,255,0.07);
-  --border:  rgba(255,255,255,0.08);
-  --borderB: rgba(255,255,255,0.15);
-  --t1: #f0f4f8;
-  --t2: #8a9ab0;
-  --t3: #3d5068;
-  --teal:  #00d4aa;
-  --teal2: #00b8d9;
-  --r:  16px;
-}
-
-/* ── Top bar ── */
-.pp-topbar{
-  position:sticky;top:0;z-index:100;
-  background:rgba(6,10,14,0.92);
-  backdrop-filter:blur(20px);
-  -webkit-backdrop-filter:blur(20px);
-  border-bottom:1px solid var(--border);
-  padding:14px 24px;
-  display:flex;align-items:center;justify-content:space-between;
-  gap:16px;
-}
-.pp-back-btn{
-  display:inline-flex;align-items:center;gap:8px;
-  background:var(--glass);
-  border:1px solid var(--borderB);
-  color:var(--t1);
-  padding:9px 18px;border-radius:50px;
-  font-size:.84rem;font-weight:500;
-  cursor:pointer;transition:all .25s;
-  text-decoration:none;
-}
-.pp-back-btn:hover{background:var(--glassH);transform:translateY(-1px)}
-.pp-back-btn svg{flex-shrink:0}
-.pp-topbar-logo{
-  display:flex;align-items:center;gap:9px;
-  font-size:1.1rem;font-weight:800;letter-spacing:-.03em;
-}
-.pp-topbar-logo img{
-  width:28px;height:28px;border-radius:7px;object-fit:contain;
-}
-.pp-logo-name{
-  background:linear-gradient(135deg,#fff 0%,#00d4aa 100%);
-  -webkit-background-clip:text;-webkit-text-fill-color:transparent;
-  background-clip:text;
-}
-
-/* ── Page wrapper ── */
-.pp-wrap{
-  max-width:760px;
-  margin:0 auto;
-  padding:60px 24px 100px;
-}
-
-/* ── Header ── */
-.pp-header{margin-bottom:48px}
-.pp-pill{
-  display:inline-flex;align-items:center;gap:6px;
-  background:rgba(0,212,170,0.08);
-  border:1px solid rgba(0,212,170,0.2);
-  color:#5eead4;
-  font-size:.72rem;font-weight:600;letter-spacing:.06em;text-transform:uppercase;
-  padding:5px 13px;border-radius:50px;
-  margin-bottom:20px;
-}
-.pp-title{
-  font-size:clamp(2rem,5vw,3rem);
-  font-weight:800;letter-spacing:-.04em;
-  color:var(--t1);
-  line-height:1.1;
-  margin-bottom:16px;
-}
-.pp-title span{
-  background:linear-gradient(120deg,#f0f4f8 0%,#00d4aa 45%,#00b8d9 100%);
-  -webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;
-}
-.pp-meta{
-  font-size:.82rem;color:var(--t2);
-  display:flex;align-items:center;gap:16px;flex-wrap:wrap;
-  margin-top:12px;
-}
-.pp-meta-dot{width:3px;height:3px;border-radius:50%;background:var(--t3)}
-
-/* ── Divider ── */
-.pp-divider{
-  height:1px;
-  background:var(--border);
-  margin:48px 0;
-}
-
-/* ── Sections ── */
-.pp-section{margin-bottom:44px}
-.pp-section-num{
-  font-size:.7rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase;
-  color:var(--teal);margin-bottom:8px;
-}
-.pp-section h2{
-  font-size:1.2rem;font-weight:700;letter-spacing:-.02em;
-  color:var(--t1);margin-bottom:14px;
-}
-.pp-section p{
-  font-size:.94rem;color:var(--t2);line-height:1.8;margin-bottom:12px;
-}
-.pp-section p:last-child{margin-bottom:0}
-.pp-section ul{
-  list-style:none;padding:0;margin:12px 0 0;display:flex;flex-direction:column;gap:8px;
-}
-.pp-section ul li{
-  display:flex;align-items:flex-start;gap:10px;
-  font-size:.93rem;color:var(--t2);line-height:1.7;
-}
-.pp-section ul li::before{
-  content:'';
-  flex-shrink:0;
-  width:6px;height:6px;border-radius:50%;
-  background:var(--teal);margin-top:.55em;
-}
-
-/* ── Highlight card ── */
-.pp-card{
-  background:rgba(0,212,170,0.05);
-  border:1px solid rgba(0,212,170,0.15);
-  border-radius:var(--r);
-  padding:22px 24px;
-  margin:20px 0;
-}
-.pp-card p{color:var(--t1) !important;font-size:.92rem !important;}
-.pp-card strong{color:var(--teal)}
-
-/* ── Warning card ── */
-.pp-warn{
-  background:rgba(255,200,100,0.05);
-  border:1px solid rgba(255,200,100,0.15);
-  border-radius:var(--r);
-  padding:22px 24px;
-  margin:20px 0;
-}
-.pp-warn p{font-size:.92rem !important;color:var(--t1) !important;}
-.pp-warn strong{color:#f0b429}
-
-/* ── Contact box ── */
-.pp-contact{
-  background:var(--glass);
-  border:1px solid var(--border);
-  border-radius:var(--r);
-  padding:28px;
-  margin-top:20px;
-}
-.pp-contact p{font-size:.93rem;color:var(--t2);margin-bottom:8px}
-.pp-contact a{color:var(--teal);font-weight:500}
-.pp-contact a:hover{text-decoration:underline}
-
-/* ── Footer ── */
-.pp-footer{
-  border-top:1px solid var(--border);
-  background:var(--bg2);
-  padding:28px 24px;
-  text-align:center;
-  font-size:.76rem;color:var(--t3);
-  margin-top:80px;
-}
-.pp-footer a{color:var(--t2);transition:color .2s}
-.pp-footer a:hover{color:var(--t1)}
-
-/* ── Mobile ── */
-@media(max-width:600px){
-  .pp-wrap{padding:40px 18px 80px}
-  .pp-topbar{padding:12px 18px}
-  .pp-back-btn{padding:8px 14px;font-size:.8rem}
-  .pp-title{font-size:1.8rem}
-  .pp-section h2{font-size:1.1rem}
-}
+body{font-family:var(--font);color:var(--ink);background:#fff;line-height:1.65;-webkit-font-smoothing:antialiased}
+a{color:var(--ink)}
+.top{position:sticky;top:0;z-index:10;background:rgba(255,255,255,.82);backdrop-filter:saturate(180%) blur(20px);-webkit-backdrop-filter:saturate(180%) blur(20px);border-bottom:1px solid var(--line)}
+.top-in{max-width:1100px;margin:0 auto;padding:0 24px;height:60px;display:flex;align-items:center;justify-content:space-between}
+.brand{display:flex;align-items:center;gap:10px;font-weight:700;text-decoration:none;letter-spacing:-.02em}
+.brand img{width:30px;height:30px;border-radius:8px;box-shadow:0 1px 3px rgba(0,0,0,.12)}
+.top a.back{font-size:.88rem;color:var(--ink2);text-decoration:none}
+.hero{background:var(--bg2);padding:72px 24px 56px}
+.hero-in{max-width:780px;margin:0 auto}
+.eyebrow{display:inline-flex;align-items:center;gap:8px;font-size:.76rem;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--ink3)}
+.eyebrow i{width:18px;height:6px;border-radius:3px;background:linear-gradient(90deg,var(--red) 0 33%,var(--green) 33% 66%,var(--orange) 66%)}
+h1{font-size:clamp(2.2rem,5vw,3.4rem);letter-spacing:-.03em;line-height:1.08;margin:14px 0 12px}
+.meta{color:var(--ink3);font-size:.9rem}
+.layout{max-width:1100px;margin:0 auto;padding:48px 24px 80px;display:grid;grid-template-columns:230px 1fr;gap:56px}
+.toc{position:sticky;top:84px;align-self:start;font-size:.86rem}
+.toc b{display:block;font-size:.74rem;letter-spacing:.06em;text-transform:uppercase;color:var(--ink3);margin-bottom:10px}
+.toc a{display:block;padding:5px 0;color:var(--ink2);text-decoration:none}
+.toc a:hover{color:var(--ink)}
+article{max-width:740px}
+.summary{background:var(--bg2);border-radius:18px;padding:24px 26px;margin-bottom:44px}
+.summary h2{font-size:1.05rem;margin-bottom:10px}
+.summary ul{padding-left:18px;color:var(--ink2);font-size:.96rem}
+.summary li{margin:4px 0}
+section{padding-top:8px;margin-bottom:40px;scroll-margin-top:84px}
+section h2{font-size:1.45rem;letter-spacing:-.02em;margin-bottom:12px}
+section h3{font-size:1.02rem;margin:20px 0 6px}
+section p,section li{color:var(--ink2);font-size:.97rem}
+section p{margin-bottom:12px}
+section ul{padding-left:20px;margin-bottom:12px}
+section li{margin:6px 0}
+table{width:100%;border-collapse:collapse;font-size:.9rem;margin:8px 0 16px}
+th,td{text-align:left;padding:12px 10px;border-top:1px solid var(--line);vertical-align:top;color:var(--ink2)}
+th{color:var(--ink);font-weight:600;background:var(--bg2)}
+.note{border-left:3px solid var(--green);padding:10px 16px;background:#f7faf8;border-radius:0 12px 12px 0;margin:12px 0 16px}
+footer{border-top:1px solid var(--line);padding:32px 24px;font-size:.84rem;color:var(--ink3)}
+footer .in{max-width:1100px;margin:0 auto;display:flex;flex-wrap:wrap;gap:10px 24px;justify-content:space-between}
+footer a,footer button{color:var(--ink3);background:none;border:0;font:inherit;cursor:pointer;text-decoration:none;padding:0}
+footer a:hover,footer button:hover{color:var(--ink)}
+@media (max-width:860px){.layout{grid-template-columns:1fr}.toc{position:static;display:none}}
 </style>
 </head>
 <body>
 
-<!-- TOP BAR -->
-<div class="pp-topbar">
-  <a href="./index.html" class="pp-back-btn">
-    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="15 18 9 12 15 6"/></svg>
-    Back to Main Site
-  </a>
-  <div class="pp-topbar-logo">
-    <img src="Assets/glassio_icon.png" alt="Glassio">
-    <span class="pp-logo-name">Glassio</span>
+<header class="top">
+  <div class="top-in">
+    <a class="brand" href="./index.html"><img src="Assets/favicon-64.png" alt="" width="30" height="30">Glassio</a>
+    <a class="back" href="./index.html">← Back to glassioapp.com</a>
+  </div>
+</header>
+
+<div class="hero">
+  <div class="hero-in">
+    <div class="eyebrow"><i></i>Legal</div>
+    <h1>Terms of Use</h1>
+    <p class="meta">Last updated: November 26, 2026</p>
   </div>
 </div>
 
-<!-- MAIN CONTENT -->
-<div class="pp-wrap">
-
-  <!-- Header -->
-  <div class="pp-header">
-    <div class="pp-pill">
-      <svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
-      Legal
-    </div>
-    <h1 class="pp-title">Terms <span>of Use</span></h1>
-    <div class="pp-meta">
-      <span>Glassio</span>
-      <div class="pp-meta-dot"></div>
-      <span>Effective Date: January 1, 2025</span>
-      <div class="pp-meta-dot"></div>
-      <span>Last updated: March 2026</span>
-    </div>
-  </div>
-
-  <div class="pp-divider"></div>
-
-  <!-- 1. Introduction -->
-  <div class="pp-section">
-    <div class="pp-section-num">01 — Introduction &amp; Agreement</div>
-    <h2>Agreement to These Terms</h2>
-    <p>Welcome to Glassio. These Terms of Use ("Terms") govern your access to and use of the Glassio desktop application ("the App") and the Glassio website at glassioapp.com ("the Site"), collectively referred to as the "Service."</p>
-    <p>By downloading, installing, or using Glassio in any way, you agree to be bound by these Terms. If you do not agree with any part of these Terms, you must discontinue use of the Service immediately.</p>
-    <div class="pp-card">
-      <p><strong>Summary:</strong> Using Glassio means you accept these Terms. They are written to be fair and transparent. Please read them — they protect both you and us.</p>
-    </div>
-  </div>
-
-  <!-- 2. Use of the Software -->
-  <div class="pp-section">
-    <div class="pp-section-num">02 — Use of the Software</div>
-    <h2>Permitted Use</h2>
-    <p>Glassio is a professional Mac desktop application for inventory management, CSV workflows, and business operations. You may use the App for lawful business or personal purposes in accordance with these Terms.</p>
-    <p>To use Glassio, you must:</p>
-    <ul>
-      <li>Be at least 18 years of age, or have parental/guardian consent</li>
-      <li>Have a compatible Mac running macOS 15 Sequoia or later</li>
-      <li>Download the App through the official Mac App Store</li>
-      <li>Use the App only for lawful purposes and in compliance with all applicable laws</li>
-    </ul>
-  </div>
-
-  <!-- 3. User Responsibilities -->
-  <div class="pp-section">
-    <div class="pp-section-num">03 — User Responsibilities</div>
-    <h2>Your Responsibilities</h2>
-    <p>As a user of Glassio, you are responsible for:</p>
-    <ul>
-      <li>Maintaining the security of your Mac device and any credentials used to access it</li>
-      <li>Ensuring the accuracy of data you enter, import, or manage within the App</li>
-      <li>Backing up your local data regularly using macOS Time Machine or another backup method</li>
-      <li>Using the App in a manner that does not violate any applicable laws or third-party rights</li>
-      <li>Any consequences resulting from the loss, corruption, or misuse of your locally stored data</li>
-    </ul>
-    <p>Because Glassio stores all data locally on your device, you assume full responsibility for the management, backup, and security of that data.</p>
-  </div>
-
-  <!-- 4. License -->
-  <div class="pp-section">
-    <div class="pp-section-num">04 — License</div>
-    <h2>License Grant</h2>
-    <p>Subject to your compliance with these Terms, Glassio grants you a limited, non-exclusive, non-transferable, revocable license to:</p>
-    <ul>
-      <li>Download and install the App on Mac devices that you own or control</li>
-      <li>Use the App solely for your personal or internal business purposes</li>
-      <li>Access and use the Site for informational purposes</li>
-    </ul>
-    <p>This license does not include any right to sublicense, resell, or distribute the App or its components. All rights not expressly granted are reserved by Glassio.</p>
-    <p>The App is licensed, not sold. Your purchase or free download grants you the right to use the App under these Terms, not ownership of the software itself.</p>
-  </div>
-
-  <!-- 5. Restrictions -->
-  <div class="pp-section">
-    <div class="pp-section-num">05 — Restrictions</div>
-    <h2>What You May Not Do</h2>
-    <p>You agree not to:</p>
-    <ul>
-      <li>Reverse engineer, decompile, disassemble, or attempt to derive the source code of the App</li>
-      <li>Modify, adapt, translate, or create derivative works based on the App or Site</li>
-      <li>Remove, alter, or obscure any proprietary notices, labels, or branding within the App</li>
-      <li>Use the App to develop competing products or services</li>
-      <li>Rent, lease, lend, sell, sublicense, or otherwise transfer the App to any third party</li>
-      <li>Use the App for any unlawful purpose or in violation of any applicable regulations</li>
-      <li>Attempt to gain unauthorized access to any systems or networks associated with Glassio</li>
-      <li>Use automated tools, bots, or scrapers to access or extract data from the Site</li>
-    </ul>
-    <div class="pp-warn">
-      <p><strong>Violation of these restrictions</strong> may result in immediate termination of your license and legal action where applicable.</p>
-    </div>
-  </div>
-
-  <!-- 6. Data Responsibility -->
-  <div class="pp-section">
-    <div class="pp-section-num">06 — Data Responsibility</div>
-    <h2>Your Data, Your Responsibility</h2>
-    <p>Glassio is a local-first application. All inventory records, CSV data, product entries, and operational information you create or import are stored exclusively on your local device.</p>
-    <ul>
-      <li>Glassio does not back up, sync, or transmit your app data to any external server</li>
-      <li>You are solely responsible for the backup, integrity, and security of your local data</li>
-      <li>Glassio is not liable for any data loss resulting from device failure, accidental deletion, software errors, or any other cause</li>
-      <li>It is strongly recommended that you maintain regular backups using macOS Time Machine or an equivalent solution</li>
-    </ul>
-    <div class="pp-card">
-      <p><strong>Your data belongs to you.</strong> Glassio has no access to your inventory or business data. This is intentional — local-first means you are always in control.</p>
-    </div>
-  </div>
-
-  <!-- 7. No Warranty -->
-  <div class="pp-section">
-    <div class="pp-section-num">07 — No Warranty</div>
-    <h2>Disclaimer of Warranties</h2>
-    <p>The Glassio App and Site are provided <strong>"as is"</strong> and <strong>"as available"</strong> without warranties of any kind, either express or implied.</p>
-    <p>To the fullest extent permitted by applicable law, Glassio disclaims all warranties including, but not limited to:</p>
-    <ul>
-      <li>Implied warranties of merchantability, fitness for a particular purpose, and non-infringement</li>
-      <li>Any warranty that the App will be uninterrupted, error-free, or free of viruses or other harmful components</li>
-      <li>Any warranty regarding the accuracy, reliability, or completeness of any content within the App or Site</li>
-    </ul>
-    <p>You use Glassio at your own risk. We do not warrant that the App will meet your specific requirements or that any defects will be corrected in a particular timeframe.</p>
-  </div>
-
-  <!-- 8. Limitation of Liability -->
-  <div class="pp-section">
-    <div class="pp-section-num">08 — Limitation of Liability</div>
-    <h2>Limitation of Liability</h2>
-    <p>To the maximum extent permitted by applicable law, Glassio and its developers, officers, and affiliates shall not be liable for any:</p>
-    <ul>
-      <li>Indirect, incidental, special, consequential, or punitive damages</li>
-      <li>Loss of profits, revenue, data, business opportunities, or goodwill</li>
-      <li>Damages arising from your reliance on the App for business-critical decisions</li>
-      <li>Data loss, corruption, or unauthorized access to your local device or files</li>
-      <li>Interruptions or errors in the App's functionality</li>
-    </ul>
-    <p>In jurisdictions where limitation of liability for consequential or incidental damages is not permitted, our liability is limited to the maximum extent allowed by law.</p>
-    <div class="pp-warn">
-      <p><strong>In no event</strong> shall Glassio's total liability to you exceed the amount you paid for the App in the twelve (12) months preceding the claim. If you obtained the App for free, our liability is limited to $0.</p>
-    </div>
-  </div>
-
-  <!-- 9. Updates & Changes -->
-  <div class="pp-section">
-    <div class="pp-section-num">09 — Updates &amp; Changes</div>
-    <h2>Changes to the App and Terms</h2>
-    <p>Glassio reserves the right to modify, update, or discontinue the App or any part of the Service at any time, with or without notice. This includes changes to features, pricing, and availability.</p>
-    <p>We may update these Terms from time to time. When we do:</p>
-    <ul>
-      <li>The "Last updated" date at the top of this page will be revised</li>
-      <li>Continued use of the App after changes are posted constitutes your acceptance of the updated Terms</li>
-      <li>If we make material changes, we will make reasonable efforts to notify users</li>
-    </ul>
-    <p>We encourage you to review these Terms periodically to stay informed of any updates.</p>
-  </div>
-
-  <!-- 10. Termination -->
-  <div class="pp-section">
-    <div class="pp-section-num">10 — Termination</div>
-    <h2>Termination of Use</h2>
-    <p>Your right to use Glassio may be terminated in the following circumstances:</p>
-    <ul>
-      <li><strong>By you</strong> — You may stop using the App at any time by uninstalling it from your device. No formal cancellation is required unless you have an active subscription.</li>
-      <li><strong>By us</strong> — Glassio reserves the right to suspend or terminate your access to the Service if you violate these Terms, engage in abusive behavior, or use the App in an unlawful manner.</li>
-      <li><strong>App Store</strong> — Apple may also terminate your access to the App in accordance with the Mac App Store terms and conditions.</li>
-    </ul>
-    <p>Upon termination, your license to use the App immediately ends. Sections of these Terms that by their nature should survive termination (including limitation of liability, disclaimers, and contact provisions) will continue to apply.</p>
-  </div>
-
-  <!-- 11. Governing Law -->
-  <div class="pp-section">
-    <div class="pp-section-num">11 — Governing Law</div>
-    <h2>Governing Law</h2>
-    <p>These Terms shall be governed by and construed in accordance with applicable law. Any disputes arising from or relating to these Terms or the use of Glassio shall be resolved through good-faith negotiation first. If unresolved, disputes shall be handled through the appropriate legal channels in the applicable jurisdiction.</p>
-    <p>If any provision of these Terms is found to be unenforceable, the remaining provisions will continue in full force and effect.</p>
-  </div>
-
-  <!-- 12. Contact -->
-  <div class="pp-section">
-    <div class="pp-section-num">12 — Contact</div>
-    <h2>Contact Us</h2>
-    <p>If you have questions about these Terms of Use, please reach out:</p>
-    <div class="pp-contact">
-      <p><strong style="color:var(--t1)">Glassio</strong></p>
-      <p>Website: <a href="./index.html">glassioapp.com</a></p>
-      <p>Mac App Store: <a href="https://apps.apple.com/us/app/glassio/id6756553942?mt=12" target="_blank" rel="noopener noreferrer">Glassio on the App Store</a></p>
-      <p>Privacy Policy: <a href="./privacy.html" target="_blank" rel="noopener noreferrer">View Privacy Policy</a></p>
-      <p style="margin-top:12px;font-size:.82rem;color:var(--t3)">We aim to respond to all legal inquiries within 5 business days.</p>
-    </div>
-  </div>
-
-  <div class="pp-divider"></div>
-
-  <!-- Bottom back button -->
-  <div style="text-align:center;padding-top:8px">
-    <a href="./index.html" class="pp-back-btn" style="display:inline-flex">
-      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="15 18 9 12 15 6"/></svg>
-      Back to Main Site
-    </a>
-  </div>
-
+<div class="layout">
+  <nav class="toc" aria-label="On this page">
+    <b>On this page</b>
+    <a href="#agree">Agreement</a>
+    <a href="#use">Using Glassio</a>
+    <a href="#subs">Subscriptions</a>
+    <a href="#license">License</a>
+    <a href="#restrict">Restrictions</a>
+    <a href="#data">Your data</a>
+    <a href="#ai">AI disclosure</a>
+    <a href="#warranty">No warranty</a>
+    <a href="#liability">Liability</a>
+    <a href="#changes">Changes</a>
+    <a href="#end">Termination</a>
+    <a href="#law">Governing terms</a>
+    <a href="#trademarks">Trademarks</a>
+    <a href="#contact">Contact</a>
+  </nav>
+  <article>
+    <section id="agree">
+      <h2>1. Agreement</h2>
+      <p>These Terms of Use govern your use of the Glassio app on Mac, iPhone, iPad and Apple Watch (“the App”) and the website glassioapp.com (“the Site”). By downloading or using the App, or using the Site, you agree to these Terms. If you don't agree, please don't use them.</p>
+      <p>The App is distributed through Apple's App Store. Your use of the App is also governed by Apple's <a href="https://www.apple.com/legal/internet-services/itunes/dev/stdeula/" target="_blank" rel="noopener noreferrer">Licensed Application End User License Agreement</a> (“Apple EULA”). If these Terms and the Apple EULA conflict, the Apple EULA controls to the extent required.</p>
+    </section>
+    <section id="use">
+      <h2>2. Using Glassio</h2>
+      <p>You may use Glassio for lawful personal or business purposes. You need a compatible device — currently Mac (macOS 15.6 or later), iPhone (iOS 17.2 or later) or iPad (iPadOS 17.2 or later); see the App Store listing for current requirements — and must download the App from the official App Store.</p>
+    </section>
+    <section id="subs">
+      <h2>3. Subscriptions, free trials and cancellation</h2>
+      <ul>
+        <li>The App is free to download. Some features require <strong>Glassio Pro</strong>, an optional auto-renewing subscription sold by Apple.</li>
+        <li>The price, billing period and any free-trial length are shown on the App Store and in the App before you confirm. Payment is charged to your Apple Account at confirmation of purchase.</li>
+        <li>If a free trial is offered, it automatically converts to a paid subscription at the end of the trial unless you cancel at least 24 hours before the trial ends. Any unused part of a trial ends when you buy a subscription.</li>
+        <li>Subscriptions renew automatically unless cancelled at least 24 hours before the end of the current period.</li>
+        <li><strong>Cancel any time</strong> at <a href="https://apps.apple.com/account/subscriptions" target="_blank" rel="noopener noreferrer">apps.apple.com/account/subscriptions</a>, on iPhone or iPad: Settings → your name → Subscriptions; or on a Mac: App Store → your name → Account Settings → Subscriptions → Manage. Cancelling stops the next renewal; you keep access until the current period ends. <a href="https://support.apple.com/en-us/118428" target="_blank" rel="noopener noreferrer">Apple's instructions</a>.</li>
+        <li><strong>One-time lifetime purchase (coming soon):</strong> we plan to offer a one-time purchase as an alternative to the subscription. It is not available yet and no date or price has been set. When it launches, its price and what it includes will be shown on the App Store before you buy, and these Terms will be updated.</li>
+        <li>Refunds are handled by Apple under its policies at <a href="https://reportaproblem.apple.com" target="_blank" rel="noopener noreferrer">reportaproblem.apple.com</a>.</li>
+      </ul>
+    </section>
+    <section id="license">
+      <h2>4. License</h2>
+      <p>We grant you a limited, non-exclusive, non-transferable, revocable license to install and use the App on Apple devices you own or control, as permitted by the Apple EULA. The App is licensed, not sold.</p>
+    </section>
+    <section id="restrict">
+      <h2>5. Restrictions</h2>
+      <p>You agree not to reverse engineer or decompile the App (except where the law allows), resell or redistribute it, remove proprietary notices, use it unlawfully, or try to gain unauthorized access to any related systems.</p>
+    </section>
+    <section id="data">
+      <h2>6. Your data</h2>
+      <p>Your data belongs to you. The App stores your data on your device, and — only if you turn it on — in your own iCloud account through Apple for sync and sharing. We don't have access to it. Please keep regular backups; we can't recover data lost from your device. See our <a href="./privacy.html">Privacy Policy</a> for details.</p>
+    </section>
+    <section id="ai">
+      <h2>7. AI disclosure</h2>
+      <p>This Site was designed and written with the help of AI tools and reviewed by us; its main product image was generated with AI, and its device film was rendered in 3D using real app screen recordings on generic device illustrations. The App does not send your data to AI services and does not include an AI chatbot. See <a href="./privacy.html#ai">Use of AI</a>.</p>
+    </section>
+    <section id="warranty">
+      <h2>8. No warranty</h2>
+      <p>To the extent permitted by law, the App and Site are provided “as is” and “as available”, without warranties of any kind, express or implied, including merchantability, fitness for a particular purpose and non-infringement. Nothing in these Terms limits rights you have under consumer protection laws that cannot be waived.</p>
+    </section>
+    <section id="liability">
+      <h2>9. Limitation of liability</h2>
+      <p>To the extent permitted by law, we are not liable for indirect, incidental, special or consequential damages, or for lost profits, revenue or data. Our total liability for any claim is limited to the amount you paid for the App in the 12 months before the claim. Some jurisdictions don't allow these limits, so they may not apply to you.</p>
+    </section>
+    <section id="changes">
+      <h2>10. Changes</h2>
+      <p>We may update the App or these Terms. We'll change the date at the top of this page when we do, and for material changes we'll make reasonable efforts to let you know. Price changes for subscriptions are handled and communicated by Apple as its rules require.</p>
+    </section>
+    <section id="end">
+      <h2>11. Termination</h2>
+      <p>You can stop using Glassio at any time by deleting it (remember to cancel any active subscription with Apple). We may end your license if you seriously breach these Terms. Sections that by their nature should survive will continue to apply.</p>
+    </section>
+    <section id="law">
+      <h2>12. Governing terms</h2>
+      <p>These Terms are governed by the laws applicable where the developer is based, without regard to conflict-of-law rules, and without depriving you of protections under the mandatory laws of your country of residence. If any part is unenforceable, the rest remains in effect. Apple is not responsible for the App or for these Terms, except as stated in the Apple EULA.</p>
+    </section>
+    <section id="trademarks">
+      <h2>13. Trademarks</h2>
+      <p>Apple, iPhone, iPad, Mac, Apple Watch, iCloud and macOS are trademarks of Apple Inc., registered in the U.S. and other countries and regions. App Store is a service mark of Apple Inc. eBay, Amazon and Shopify are trademarks of their respective owners. Glassio is independent and not affiliated with, sponsored by, partnered with or endorsed by any of them, or by any other company, brand, platform or person mentioned on this website or in the App.</p>
+    </section>
+    <section id="contact">
+      <h2>14. Contact</h2>
+      <p>Email: <a href="mailto:glassioapp@gmail.com">glassioapp@gmail.com</a></p>
+    </section>
+  </article>
 </div>
 
-<!-- FOOTER -->
-<div class="pp-footer">
-  <p>© 2026 Glassio. All rights reserved. &nbsp;·&nbsp; <a href="./index.html">Main Site</a> &nbsp;·&nbsp; <a href="./privacy.html" target="_blank" rel="noopener noreferrer">Privacy Policy</a> &nbsp;·&nbsp; Terms of Use</p>
-</div>
+<footer>
+  <div class="in">
+    <span>© 2026 Glassio. This website was made with the help of AI tools. Glassio is an independent app made by an independent developer. We are not sponsored by, affiliated with, partnered with or endorsed by any company, brand, platform or person mentioned on this website, including Apple, eBay, Amazon and Shopify. All trademarks belong to their respective owners and are used only to describe compatibility.</span>
+    <span><a href="./index.html">Home</a> · <a href="./privacy.html">Privacy Policy</a> · <button type="button" data-cookie-settings>Cookie settings</button></span>
+  </div>
+</footer>
 
 <script src="./cookie-banner.js"></script>
 </body>

@@ -2,392 +2,225 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Privacy Policy — Glassio</title>
-<meta name="description" content="Privacy Policy for Glassio — the Mac desktop application for inventory management and operational clarity.">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+<meta name="description" content="How Glassio and glassioapp.com handle your information: what is collected, where it is stored, which third parties are involved, our use of AI, and your choices.">
+<link rel="canonical" href="https://glassioapp.com/privacy.html">
+<link rel="icon" type="image/png" sizes="32x32" href="Assets/favicon-32.png">
+<link rel="apple-touch-icon" href="Assets/apple-touch-icon.png">
 <style>
-*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{--ink:#0b0b0f;--ink2:#3a3a42;--ink3:#6e6e78;--line:rgba(0,0,0,.08);--bg2:#f5f5f7;--red:#b3202a;--green:#17924c;--orange:#ee8a12;
+--font:-apple-system,BlinkMacSystemFont,"SF Pro Text","Helvetica Neue",Helvetica,Arial,sans-serif}
+*{box-sizing:border-box;margin:0;padding:0}
 html{scroll-behavior:smooth}
-body{
-  font-family:'Inter',system-ui,-apple-system,sans-serif;
-  background:#060a0e;
-  color:#dde4ed;
-  line-height:1.7;
-  -webkit-font-smoothing:antialiased;
-  overflow-x:hidden;
-}
-a{text-decoration:none;color:inherit}
-
-:root{
-  --bg:      #060a0e;
-  --bg2:     #080d12;
-  --bg3:     #0b1118;
-  --glass:   rgba(255,255,255,0.04);
-  --glassH:  rgba(255,255,255,0.07);
-  --border:  rgba(255,255,255,0.08);
-  --borderB: rgba(255,255,255,0.15);
-  --t1: #f0f4f8;
-  --t2: #8a9ab0;
-  --t3: #3d5068;
-  --teal:  #00d4aa;
-  --teal2: #00b8d9;
-  --r:  16px;
-}
-
-/* ── Top bar ── */
-.pp-topbar{
-  position:sticky;top:0;z-index:100;
-  background:rgba(6,10,14,0.92);
-  backdrop-filter:blur(20px);
-  -webkit-backdrop-filter:blur(20px);
-  border-bottom:1px solid var(--border);
-  padding:14px 24px;
-  display:flex;align-items:center;justify-content:space-between;
-  gap:16px;
-}
-.pp-back-btn{
-  display:inline-flex;align-items:center;gap:8px;
-  background:var(--glass);
-  border:1px solid var(--borderB);
-  color:var(--t1);
-  padding:9px 18px;border-radius:50px;
-  font-size:.84rem;font-weight:500;
-  cursor:pointer;transition:all .25s;
-  text-decoration:none;
-}
-.pp-back-btn:hover{background:var(--glassH);transform:translateY(-1px)}
-.pp-back-btn svg{flex-shrink:0}
-.pp-topbar-logo{
-  display:flex;align-items:center;gap:9px;
-  font-size:1.1rem;font-weight:800;letter-spacing:-.03em;
-}
-.pp-topbar-logo img{
-  width:28px;height:28px;border-radius:7px;object-fit:contain;
-}
-.pp-logo-name{
-  background:linear-gradient(135deg,#fff 0%,#00d4aa 100%);
-  -webkit-background-clip:text;-webkit-text-fill-color:transparent;
-  background-clip:text;
-}
-
-/* ── Page wrapper ── */
-.pp-wrap{
-  max-width:760px;
-  margin:0 auto;
-  padding:60px 24px 100px;
-}
-
-/* ── Header ── */
-.pp-header{margin-bottom:48px}
-.pp-pill{
-  display:inline-flex;align-items:center;gap:6px;
-  background:rgba(0,212,170,0.08);
-  border:1px solid rgba(0,212,170,0.2);
-  color:#5eead4;
-  font-size:.72rem;font-weight:600;letter-spacing:.06em;text-transform:uppercase;
-  padding:5px 13px;border-radius:50px;
-  margin-bottom:20px;
-}
-.pp-title{
-  font-size:clamp(2rem,5vw,3rem);
-  font-weight:800;letter-spacing:-.04em;
-  color:var(--t1);
-  line-height:1.1;
-  margin-bottom:16px;
-}
-.pp-title span{
-  background:linear-gradient(120deg,#f0f4f8 0%,#00d4aa 45%,#00b8d9 100%);
-  -webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;
-}
-.pp-meta{
-  font-size:.82rem;color:var(--t2);
-  display:flex;align-items:center;gap:16px;flex-wrap:wrap;
-  margin-top:12px;
-}
-.pp-meta-dot{width:3px;height:3px;border-radius:50%;background:var(--t3)}
-
-/* ── Divider ── */
-.pp-divider{
-  height:1px;
-  background:var(--border);
-  margin:48px 0;
-}
-
-/* ── Sections ── */
-.pp-section{margin-bottom:44px}
-.pp-section-num{
-  font-size:.7rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase;
-  color:var(--teal);margin-bottom:8px;
-}
-.pp-section h2{
-  font-size:1.2rem;font-weight:700;letter-spacing:-.02em;
-  color:var(--t1);margin-bottom:14px;
-}
-.pp-section p{
-  font-size:.94rem;color:var(--t2);line-height:1.8;margin-bottom:12px;
-}
-.pp-section p:last-child{margin-bottom:0}
-.pp-section ul{
-  list-style:none;padding:0;margin:12px 0 0;display:flex;flex-direction:column;gap:8px;
-}
-.pp-section ul li{
-  display:flex;align-items:flex-start;gap:10px;
-  font-size:.93rem;color:var(--t2);line-height:1.7;
-}
-.pp-section ul li::before{
-  content:'';
-  flex-shrink:0;
-  width:6px;height:6px;border-radius:50%;
-  background:var(--teal);margin-top:.55em;
-}
-
-/* ── Highlight card ── */
-.pp-card{
-  background:rgba(0,212,170,0.05);
-  border:1px solid rgba(0,212,170,0.15);
-  border-radius:var(--r);
-  padding:22px 24px;
-  margin:20px 0;
-}
-.pp-card p{color:var(--t1) !important;font-size:.92rem !important;}
-.pp-card strong{color:var(--teal)}
-
-/* ── Contact box ── */
-.pp-contact{
-  background:var(--glass);
-  border:1px solid var(--border);
-  border-radius:var(--r);
-  padding:28px;
-  margin-top:20px;
-}
-.pp-contact p{font-size:.93rem;color:var(--t2);margin-bottom:8px}
-.pp-contact a{color:var(--teal);font-weight:500;}
-.pp-contact a:hover{text-decoration:underline}
-
-/* ── Footer ── */
-.pp-footer{
-  border-top:1px solid var(--border);
-  background:var(--bg2);
-  padding:28px 24px;
-  text-align:center;
-  font-size:.76rem;color:var(--t3);
-  margin-top:80px;
-}
-.pp-footer a{color:var(--t2);transition:color .2s}
-.pp-footer a:hover{color:var(--t1)}
-
-/* ── Mobile ── */
-@media(max-width:600px){
-  .pp-wrap{padding:40px 18px 80px}
-  .pp-topbar{padding:12px 18px}
-  .pp-back-btn{padding:8px 14px;font-size:.8rem}
-  .pp-title{font-size:1.8rem}
-  .pp-section h2{font-size:1.1rem}
-}
+body{font-family:var(--font);color:var(--ink);background:#fff;line-height:1.65;-webkit-font-smoothing:antialiased}
+a{color:var(--ink)}
+.top{position:sticky;top:0;z-index:10;background:rgba(255,255,255,.82);backdrop-filter:saturate(180%) blur(20px);-webkit-backdrop-filter:saturate(180%) blur(20px);border-bottom:1px solid var(--line)}
+.top-in{max-width:1100px;margin:0 auto;padding:0 24px;height:60px;display:flex;align-items:center;justify-content:space-between}
+.brand{display:flex;align-items:center;gap:10px;font-weight:700;text-decoration:none;letter-spacing:-.02em}
+.brand img{width:30px;height:30px;border-radius:8px;box-shadow:0 1px 3px rgba(0,0,0,.12)}
+.top a.back{font-size:.88rem;color:var(--ink2);text-decoration:none}
+.hero{background:var(--bg2);padding:72px 24px 56px}
+.hero-in{max-width:780px;margin:0 auto}
+.eyebrow{display:inline-flex;align-items:center;gap:8px;font-size:.76rem;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--ink3)}
+.eyebrow i{width:18px;height:6px;border-radius:3px;background:linear-gradient(90deg,var(--red) 0 33%,var(--green) 33% 66%,var(--orange) 66%)}
+h1{font-size:clamp(2.2rem,5vw,3.4rem);letter-spacing:-.03em;line-height:1.08;margin:14px 0 12px}
+.meta{color:var(--ink3);font-size:.9rem}
+.layout{max-width:1100px;margin:0 auto;padding:48px 24px 80px;display:grid;grid-template-columns:230px 1fr;gap:56px}
+.toc{position:sticky;top:84px;align-self:start;font-size:.86rem}
+.toc b{display:block;font-size:.74rem;letter-spacing:.06em;text-transform:uppercase;color:var(--ink3);margin-bottom:10px}
+.toc a{display:block;padding:5px 0;color:var(--ink2);text-decoration:none}
+.toc a:hover{color:var(--ink)}
+article{max-width:740px}
+.summary{background:var(--bg2);border-radius:18px;padding:24px 26px;margin-bottom:44px}
+.summary h2{font-size:1.05rem;margin-bottom:10px}
+.summary ul{padding-left:18px;color:var(--ink2);font-size:.96rem}
+.summary li{margin:4px 0}
+section{padding-top:8px;margin-bottom:40px;scroll-margin-top:84px}
+section h2{font-size:1.45rem;letter-spacing:-.02em;margin-bottom:12px}
+section h3{font-size:1.02rem;margin:20px 0 6px}
+section p,section li{color:var(--ink2);font-size:.97rem}
+section p{margin-bottom:12px}
+section ul{padding-left:20px;margin-bottom:12px}
+section li{margin:6px 0}
+table{width:100%;border-collapse:collapse;font-size:.9rem;margin:8px 0 16px}
+th,td{text-align:left;padding:12px 10px;border-top:1px solid var(--line);vertical-align:top;color:var(--ink2)}
+th{color:var(--ink);font-weight:600;background:var(--bg2)}
+.note{border-left:3px solid var(--green);padding:10px 16px;background:#f7faf8;border-radius:0 12px 12px 0;margin:12px 0 16px}
+footer{border-top:1px solid var(--line);padding:32px 24px;font-size:.84rem;color:var(--ink3)}
+footer .in{max-width:1100px;margin:0 auto;display:flex;flex-wrap:wrap;gap:10px 24px;justify-content:space-between}
+footer a,footer button{color:var(--ink3);background:none;border:0;font:inherit;cursor:pointer;text-decoration:none;padding:0}
+footer a:hover,footer button:hover{color:var(--ink)}
+@media (max-width:860px){.layout{grid-template-columns:1fr}.toc{position:static;display:none}}
 </style>
 </head>
 <body>
 
-<!-- TOP BAR -->
-<div class="pp-topbar">
-  <a href="./index.html" class="pp-back-btn">
-    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="15 18 9 12 15 6"/></svg>
-    Back to Main Site
-  </a>
-  <div class="pp-topbar-logo">
-    <img src="Assets/glassio_icon.png" alt="Glassio">
-    <span class="pp-logo-name">Glassio</span>
+<header class="top">
+  <div class="top-in">
+    <a class="brand" href="./index.html"><img src="Assets/favicon-64.png" alt="" width="30" height="30">Glassio</a>
+    <a class="back" href="./index.html">← Back to glassioapp.com</a>
+  </div>
+</header>
+
+<div class="hero">
+  <div class="hero-in">
+    <div class="eyebrow"><i></i>Legal</div>
+    <h1>Privacy Policy</h1>
+    <p class="meta">Last updated: November 26, 2026</p>
   </div>
 </div>
 
-<!-- MAIN CONTENT -->
-<div class="pp-wrap">
+<div class="layout">
+  <nav class="toc" aria-label="On this page">
+    <b>On this page</b>
+    <a href="#who">Who we are</a>
+    <a href="#app">The Glassio app</a>
+    <a href="#website">This website</a>
+    <a href="#cookies">Cookies &amp; consent</a>
+    <a href="#third-parties">Third parties</a>
+    <a href="#ai">Use of AI</a>
+    <a href="#purchases">Purchases</a>
+    <a href="#retention">Retention &amp; deletion</a>
+    <a href="#rights">Your rights</a>
+    <a href="#security">Security</a>
+    <a href="#children">Children</a>
+    <a href="#changes">Changes</a>
+    <a href="#contact">Contact</a>
+  </nav>
 
-  <!-- Header -->
-  <div class="pp-header">
-    <div class="pp-pill">
-      <svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
-      Legal
-    </div>
-    <h1 class="pp-title">Privacy <span>Policy</span></h1>
-    <div class="pp-meta">
-      <span>Glassio</span>
-      <div class="pp-meta-dot"></div>
-      <span>Effective Date: January 1, 2025</span>
-      <div class="pp-meta-dot"></div>
-      <span>Last updated: March 2026</span>
-    </div>
-  </div>
-
-  <div class="pp-divider"></div>
-
-  <!-- 1. Introduction -->
-  <div class="pp-section">
-    <div class="pp-section-num">01 — Introduction</div>
-    <h2>Your Privacy Matters</h2>
-    <p>Glassio ("we," "our," or "the app") is a Mac desktop application designed for inventory management, CSV workflows, and operational clarity. We are committed to being transparent about how the application handles your information.</p>
-    <p>This Privacy Policy explains what data Glassio collects, how it is used, and how you remain in control. Please read it carefully. By using Glassio, you agree to the practices described here.</p>
-
-    <div class="pp-card">
-      <p><strong>Short version:</strong> Glassio is a local-first application. Your business data stays on your device. We do not collect, transmit, or store your inventory or operational data on any external server.</p>
-    </div>
-  </div>
-
-  <!-- 2. Information Collected -->
-  <div class="pp-section">
-    <div class="pp-section-num">02 — Information We Collect</div>
-    <h2>What Glassio Collects (and Doesn't)</h2>
-    <p>Glassio is designed with a minimal data footprint. Here is a clear breakdown:</p>
-
-    <ul>
-      <li><strong>Inventory &amp; business data</strong> — All records, CSV imports, stock entries, and operational data you create are stored exclusively on your local device. This data never leaves your Mac.</li>
-      <li><strong>App preferences &amp; settings</strong> — Layout preferences, theme settings, and configuration options are saved locally using macOS storage mechanisms.</li>
-      <li><strong>Website interactions</strong> — If you visit our website (glassioapp.com), basic analytics such as page visits and button clicks may be collected anonymously to help us improve the site. No personally identifiable information is collected.</li>
-      <li><strong>Contact form submissions</strong> — If you submit a message through our contact form, we collect only the information you provide (name, email, message) solely to respond to your inquiry.</li>
-    </ul>
-
-    <p style="margin-top:16px">We do <strong>not</strong> collect:</p>
-    <ul>
-      <li>Personal identifiable information through the app itself</li>
-      <li>Financial or payment data</li>
-      <li>Location or device tracking data</li>
-      <li>Behavioral analytics from within the desktop app</li>
-    </ul>
-  </div>
-
-  <!-- 3. How Data Is Used -->
-  <div class="pp-section">
-    <div class="pp-section-num">03 — How Data Is Used</div>
-    <h2>Purpose of Data</h2>
-    <p>Any information collected through our website is used solely to:</p>
-    <ul>
-      <li>Improve the website experience and understand how users navigate it</li>
-      <li>Respond to contact or support inquiries you initiate</li>
-      <li>Monitor and maintain the performance and reliability of the website</li>
-    </ul>
-    <p>Your in-app data — including all inventory records, CSV files, and operational entries — is used only by you, on your own device, for the purpose of running your business operations. We have no access to it.</p>
-  </div>
-
-  <!-- 4. Local Storage -->
-  <div class="pp-section">
-    <div class="pp-section-num">04 — Local Storage</div>
-    <h2>Browser &amp; Local Storage Usage</h2>
-    <p>The Glassio website uses <strong>browser localStorage</strong> to save your preferences and settings between visits. This includes:</p>
-    <ul>
-      <li>Admin panel settings and content configurations</li>
-      <li>UI preferences and display options</li>
-      <li>Draft content saved between sessions</li>
-    </ul>
-
-    <div class="pp-card">
-      <p><strong>Important:</strong> This localStorage data is stored entirely in your browser on your own computer. It is never transmitted to Glassio servers. You can clear it at any time through your browser settings.</p>
+  <article>
+    <div class="summary">
+      <h2>The short version</h2>
+      <ul>
+        <li>Your business data in the Glassio app (Mac, iPhone, iPad and Apple Watch) is stored on your devices. If you turn on iCloud sync or sharing, it is stored in <strong>your own</strong> iCloud account through Apple.</li>
+        <li>On iPhone and iPad, the camera and photo library are used only when you choose to scan an item or add a photo, and that processing happens on your device.</li>
+        <li>We do not sell personal information, show ads, or use tracking or analytics in the app.</li>
+        <li>This website loads no analytics, tracking pixels, ad tags or third-party scripts. If we ever add optional tools, they will only load after you click <em>Accept</em> on our cookie banner.</li>
+        <li>We do collect some personal information: if you email us, we receive your email address and message. Our website host and Apple also process limited data, explained below.</li>
+        <li>This website was built with the help of AI tools, and its device film was rendered in 3D and its hero image was made with AI. Glassio does not send your data to AI services.</li>
+      </ul>
     </div>
 
-    <p>The desktop application uses macOS-native local storage mechanisms to persist your inventory data, settings, and preferences. This data is stored in your user directory on your Mac and is fully under your control.</p>
-  </div>
+    <section id="who">
+      <h2>1. Who we are</h2>
+      <p>“Glassio”, “we”, “us” and “our” mean the developer of the Glassio app and the website at glassioapp.com. This policy covers the Glassio app on Mac, iPhone, iPad and Apple Watch (distributed through Apple's App Store) and this website.</p>
+      <p>Questions or requests: <a href="mailto:glassioapp@gmail.com">glassioapp@gmail.com</a>.</p>
+    </section>
 
-  <!-- 5. Local-First / No Cloud -->
-  <div class="pp-section">
-    <div class="pp-section-num">05 — No Cloud Storage</div>
-    <h2>Local-First by Design</h2>
-    <p>Glassio is built as a <strong>local-first</strong> Mac desktop application. This is a deliberate architectural choice:</p>
-    <ul>
-      <li>All your inventory, product, and operational data is stored on your Mac — not on remote servers</li>
-      <li>The application works fully offline — no internet connection is required to use core features</li>
-      <li>No account registration or sign-in is required to use the app</li>
-      <li>No data is automatically synced or backed up to cloud services by Glassio</li>
-    </ul>
-    <p>You are responsible for backing up your own data using macOS Time Machine or your preferred backup solution. Glassio does not provide cloud backup services.</p>
-  </div>
+    <section id="app">
+      <h2>2. The Glassio app</h2>
+      <h3>Data you create in the app</h3>
+      <p>Inventory items, product details and photos, orders, purchase orders, listings, invoices, bills of materials, notes, history and settings are saved on your device. We do not operate servers that receive or store this data, and we cannot see it.</p>
+      <h3>Camera and photos (iPhone and iPad)</h3>
+      <p>Glassio asks for camera access only when you choose to scan a barcode or label, or take a photo of an item, and asks for photo library access only when you choose to attach an existing photo. Barcode and text recognition run on your device using Apple's Vision framework. Images are not sent to us. Photos you attach are stored with your items on your device, and in your iCloud account if sync is on. You can turn these permissions off any time in your device's Settings.</p>
+      <h3>Apple Watch</h3>
+      <p>The Apple Watch app shows information from your Glassio data on your devices. It does not send data to us.</p>
+      <h3>Optional iCloud sync and sharing</h3>
+      <p>If you turn on sync or invite others to collaborate, your app data is stored and synced using Apple's iCloud (CloudKit) under your Apple Account. People you invite can see and edit the data you share with them. Apple processes this data under <a href="https://www.apple.com/legal/privacy/" target="_blank" rel="noopener noreferrer">Apple's Privacy Policy</a>. We don't have access to your iCloud data.</p>
+      <h3>Local user profiles</h3>
+      <p>The app may let you create usernames and passwords to protect your workspace on your device. These are stored on your device using macOS security features and are never sent to us.</p>
+      <h3>Files you import or export</h3>
+      <p>CSV files, PDFs (such as invoices) and printouts you create are handled on your device. Where they go after that — email, another app, a printer — is up to you.</p>
+      <h3>What the app does not do</h3>
+      <ul>
+        <li>No advertising and no advertising identifiers.</li>
+        <li>No analytics, usage tracking or third-party tracking SDKs.</li>
+        <li>This matches our App Store privacy label: “Data Not Collected”.</li>
+        <li>No sale or sharing of your data for marketing.</li>
+      </ul>
+    </section>
 
-  <!-- 6. User Control -->
-  <div class="pp-section">
-    <div class="pp-section-num">06 — Your Control</div>
-    <h2>You Are in Control</h2>
-    <p>Because Glassio stores all data locally, you have complete control:</p>
-    <ul>
-      <li><strong>Delete app data</strong> — Uninstalling Glassio removes all associated app data from your device</li>
-      <li><strong>Clear website preferences</strong> — Clear browser localStorage via your browser's developer tools or settings at any time</li>
-      <li><strong>Export your data</strong> — Glassio supports CSV export so you can take your data anywhere</li>
-      <li><strong>No account to delete</strong> — There is no Glassio account to close, because no account is created</li>
-    </ul>
-    <p>If you submitted a contact form message and want it removed from our records, contact us at the address below and we will delete it promptly.</p>
-  </div>
+    <section id="website">
+      <h2>3. This website</h2>
+      <p>glassioapp.com is a static website. It has no user accounts, no forms that store your data, no comment sections and no file uploads.</p>
+      <table>
+        <tr><th>What</th><th>Data involved</th><th>Why</th></tr>
+        <tr><td>Visiting any page</td><td>Your IP address, browser type and the page requested are processed by our host, GitHub Pages, in its server logs.</td><td>Needed to deliver the website and keep it secure.</td></tr>
+        <tr><td>Emailing us</td><td>Your email address, name if you include it, your message and any attachments you choose to send.</td><td>Only to reply to you. Our email is provided by Google (Gmail).</td></tr>
+        <tr><td>Your cookie choice</td><td>A small record of whether you accepted or rejected optional tools, saved in your browser's local storage.</td><td>Strictly necessary to remember your choice. It never leaves your browser.</td></tr>
+      </table>
+      <p>The website does not use Google Fonts or any other externally hosted fonts, scripts or embeds. Links to the App Store or other sites only send data to those sites if you click them.</p>
+    </section>
 
-  <!-- 7. Security -->
-  <div class="pp-section">
-    <div class="pp-section-num">07 — Security</div>
-    <h2>Security Considerations</h2>
-    <p>We take reasonable measures to protect any information handled through our website:</p>
-    <ul>
-      <li>The Glassio website is served over HTTPS with encrypted connections</li>
-      <li>Contact form submissions are transmitted securely</li>
-      <li>No sensitive financial or personal data is stored on our servers</li>
-    </ul>
-    <p>For data stored within the desktop application, security is managed at the macOS operating system level. We recommend keeping your macOS updated and using standard Mac security practices such as FileVault disk encryption to protect your local data.</p>
-    <p>No method of data storage or transmission is 100% secure. While we strive to protect your information, we cannot guarantee absolute security.</p>
-  </div>
+    <section id="cookies">
+      <h2>4. Cookies &amp; consent</h2>
+      <p>This website does not set cookies and does not currently use any analytics, tracking pixels, advertising tags or other third-party scripts.</p>
+      <p>Our cookie banner lets you <strong>Accept</strong>, <strong>Reject</strong> or <strong>Customize</strong>. If we add optional analytics or marketing tools in the future, they are blocked by default and will only load after you click Accept (or switch that category on). If you reject, nothing optional ever loads. Before adding any such tool we will update this policy to name it.</p>
+      <p>You can change your choice at any time:</p>
+      <p><button type="button" data-cookie-settings style="font:inherit;font-weight:600;padding:10px 18px;border-radius:999px;border:1px solid rgba(0,0,0,.15);background:#fff;cursor:pointer">Open cookie settings</button></p>
+      <p>Clearing your browser's site data also removes your saved choice.</p>
+    </section>
 
-  <!-- 8. Third-Party Services -->
-  <div class="pp-section">
-    <div class="pp-section-num">08 — Third-Party Services</div>
-    <h2>Third-Party Services</h2>
-    <p>The Glassio website may use the following third-party services:</p>
-    <ul>
-      <li><strong>Google Fonts</strong> — Used to load typography. Google may log basic request data per their own privacy policy.</li>
-      <li><strong>Apple App Store</strong> — Glassio is distributed through the Mac App Store. Apple's privacy practices apply to the download and purchase process. Refer to Apple's Privacy Policy for details.</li>
-    </ul>
-    <p>We do not sell, trade, or share your personal information with third parties for marketing purposes. We do not use advertising networks or tracking pixels on the Glassio website.</p>
-    <p>Any third-party links on our site (e.g., App Store links) are subject to those parties' own privacy policies.</p>
-  </div>
+    <section id="third-parties">
+      <h2>5. Third parties that process data</h2>
+      <p>We don't sell or rent personal information. These are the third parties involved and what they handle:</p>
+      <table>
+        <tr><th>Provider</th><th>What they handle</th><th>Their policy</th></tr>
+        <tr><td>GitHub, Inc. (GitHub Pages)</td><td>Hosts this website; processes visitor IP addresses and request logs.</td><td><a href="https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement" target="_blank" rel="noopener noreferrer">GitHub Privacy Statement</a></td></tr>
+        <tr><td>Apple Inc.</td><td>App Store downloads, subscriptions and payments; iCloud sync and sharing if you turn it on; on-device text and barcode recognition where used.</td><td><a href="https://www.apple.com/legal/privacy/" target="_blank" rel="noopener noreferrer">Apple Privacy Policy</a></td></tr>
+        <tr><td>Google LLC (Gmail)</td><td>Emails you send to glassioapp@gmail.com.</td><td><a href="https://policies.google.com/privacy" target="_blank" rel="noopener noreferrer">Google Privacy Policy</a></td></tr>
+      </table>
+      <p>If any future version of the app lets you connect an outside service (for example an online store, shipping or accounting account), data would travel directly between your device and that service, and we will update this policy before that feature is released.</p>
+    </section>
 
-  <!-- 9. Children's Privacy -->
-  <div class="pp-section">
-    <div class="pp-section-num">09 — Children's Privacy</div>
-    <h2>Children's Privacy</h2>
-    <p>Glassio is a professional business tool not intended for use by children under the age of 13. We do not knowingly collect personal information from children. If you believe a child has provided us with personal information, contact us and we will promptly delete it.</p>
-  </div>
+    <section id="ai">
+      <h2>6. Use of artificial intelligence</h2>
+      <div class="note"><strong>This website was made with AI.</strong> Its design, code and text were created with the help of AI tools (including Anthropic's Claude) and reviewed by us. The main product image on the home page was generated with an AI image tool. The device film was rendered in 3D software using real screen recordings of the Glassio app with sample data; the devices shown are generic illustrations.</div>
+      <p><strong>In the app:</strong> Glassio does not send your data to any AI or machine-learning service, and we do not use your data to train AI models. Where the app offers item scanning, it uses Apple's built-in on-device text and barcode recognition (Apple's Vision framework); images are processed on your device and are not sent to us.</p>
+      <p><strong>No chatbot:</strong> neither the app nor this website includes an AI chatbot or AI assistant.</p>
+    </section>
 
-  <!-- 10. Changes -->
-  <div class="pp-section">
-    <div class="pp-section-num">10 — Policy Changes</div>
-    <h2>Changes to This Policy</h2>
-    <p>We may update this Privacy Policy from time to time. When we do, we will update the "Last updated" date at the top of this page. We encourage you to review this policy periodically.</p>
-    <p>Continued use of Glassio after changes are posted constitutes your acceptance of the updated policy.</p>
-  </div>
+    <section id="purchases">
+      <h2>7. Purchases and subscriptions</h2>
+      <p>Glassio is free to download. Optional Glassio Pro subscriptions (and, once available, a one-time lifetime purchase) are sold and billed by Apple through the App Store. We never receive your card or payment details. Apple tells us only what is needed to unlock features you paid for.</p>
+      <p>You can cancel at any time in your Apple Account subscription settings: <a href="https://apps.apple.com/account/subscriptions" target="_blank" rel="noopener noreferrer">apps.apple.com/account/subscriptions</a> (<a href="https://support.apple.com/en-us/118428" target="_blank" rel="noopener noreferrer">Apple's instructions</a>).</p>
+    </section>
 
-  <!-- 11. Contact -->
-  <div class="pp-section">
-    <div class="pp-section-num">11 — Contact</div>
-    <h2>Contact Us</h2>
-    <p>If you have any questions, concerns, or requests regarding this Privacy Policy, please reach out:</p>
-    <div class="pp-contact">
-      <p><strong style="color:var(--t1)">Glassio</strong></p>
-      <p>Website: <a href="./index.html">glassioapp.com</a></p>
-      <p>Mac App Store: <a href="https://apps.apple.com/us/app/glassio/id6756553942?mt=12" target="_blank" rel="noopener noreferrer">Glassio on the App Store</a></p>
-      <p style="margin-top:12px;font-size:.82rem;color:var(--t3)">We aim to respond to all privacy-related inquiries within 5 business days.</p>
-    </div>
-  </div>
+    <section id="retention">
+      <h2>8. Retention &amp; deletion</h2>
+      <ul>
+        <li><strong>App data:</strong> stays on your devices (and in your iCloud, if enabled) until you delete it. Deleting the app removes its local data from that device; iCloud data can be managed in your Apple Account settings.</li>
+        <li><strong>Emails:</strong> kept only as long as needed to help you, then deleted. Ask us any time to delete your messages.</li>
+        <li><strong>Host logs:</strong> retained by GitHub according to its own policy.</li>
+      </ul>
+      <p>We don't store website visitor uploads. There is no public or private file storage connected to this website.</p>
+    </section>
 
-  <div class="pp-divider"></div>
+    <section id="rights">
+      <h2>9. Your rights</h2>
+      <p>Depending on where you live (for example under the GDPR, UK GDPR or California's CCPA/CPRA), you may have the right to access, correct, delete or export personal information we hold about you, to object to or restrict processing, and to withdraw consent. We do not sell or share personal information for cross-context behavioral advertising.</p>
+      <p>Since most of your data never reaches us, the main personal information we may hold is your email correspondence. To make a request, email <a href="mailto:glassioapp@gmail.com">glassioapp@gmail.com</a>. You can also complain to your local data protection authority.</p>
+    </section>
 
-  <!-- Back button at bottom -->
-  <div style="text-align:center;padding-top:8px">
-    <a href="./index.html" class="pp-back-btn" style="display:inline-flex">
-      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="15 18 9 12 15 6"/></svg>
-      Back to Main Site
-    </a>
-  </div>
+    <section id="security">
+      <h2>10. Security</h2>
+      <p>This website is served over HTTPS. For data on your devices, we recommend keeping them up to date, using a passcode or FileVault, and keeping backups (for example iCloud Backup or Time Machine). No method of storage or transmission is completely secure.</p>
+    </section>
 
+    <section id="children">
+      <h2>11. Children</h2>
+      <p>Glassio is a business tool and isn't directed at children under 13. We do not knowingly collect personal information from children. If you believe a child has sent us personal information, contact us and we'll delete it.</p>
+    </section>
+
+    <section id="changes">
+      <h2>12. Changes to this policy</h2>
+      <p>We'll update the date at the top when this policy changes. If a change is significant — for example adding an analytics tool — we will update this page before the change takes effect.</p>
+    </section>
+
+    <section id="contact">
+      <h2>13. Contact</h2>
+      <p>Email: <a href="mailto:glassioapp@gmail.com">glassioapp@gmail.com</a><br>Website: glassioapp.com</p>
+    </section>
+  </article>
 </div>
 
-<!-- FOOTER -->
-<div class="pp-footer">
-  <p>© 2026 Glassio. All rights reserved. &nbsp;·&nbsp; <a href="./index.html">Main Site</a> &nbsp;·&nbsp; Privacy Policy</p>
-</div>
+<footer>
+  <div class="in">
+    <span>© 2026 Glassio. This website was made with the help of AI tools. Glassio is an independent app made by an independent developer. We are not sponsored by, affiliated with, partnered with or endorsed by any company, brand, platform or person mentioned on this website, including Apple, eBay, Amazon and Shopify. All trademarks belong to their respective owners and are used only to describe compatibility. Apple, iPhone, iPad, Mac, Apple Watch and iCloud are trademarks of Apple Inc. App Store is a service mark of Apple Inc.</span>
+    <span><a href="./index.html">Home</a> · <a href="./terms.html">Terms of Use</a> · <button type="button" data-cookie-settings>Cookie settings</button></span>
+  </div>
+</footer>
 
 <script src="./cookie-banner.js"></script>
 </body>
